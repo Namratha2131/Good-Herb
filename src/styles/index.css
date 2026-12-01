@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #183f32;
+  --color-deep: #102a22;
+  --color-cream: #f5f0e5;
+  --color-sage: #a5b39a;
+  --color-earth: #a87950;
+  --color-earth-ink: #7b5331; /* earth brown darkened for small text: passes 4.5:1 on cream and tinted panels */
+  --color-ink-soft: #3c5248;
+  --color-ink-muted: #4f6357; /* passes 4.5:1 on cream, stage and the goal-card tints */
+  --color-stage: #ede5d5;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* keeps in-page targets clear of the sticky header */
+  }
+  body {
+    @apply bg-cream font-sans text-forest antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-earth);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-earth-ink;
+  }
+  /* Horizontal scrollers (tabs, chip rows): fade the right edge so it's clear more is there. */
+  .scroll-fade {
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .scroll-fade::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .scroll-fade.lg\:no-fade {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+  html[data-explorer-sheet] .wa-bubble {
+    display: none !important; /* beats the button's own display utility */
+  }
+  .container-gh {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-7 font-semibold text-cream transition-colors duration-150 hover:bg-deep;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors duration-150 hover:bg-forest/5;
+  }
+}
